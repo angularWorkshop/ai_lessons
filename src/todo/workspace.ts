@@ -28,7 +28,7 @@ export class Workspace {
     this.#versions.set(path, this.version(path) + 1);
   }
 
-  // Тема 10.4, шаг 4. 0 — файла нет.
+  // T35, шаг 4. 0 — файла нет.
   version(path: string): number {
     return this.#versions.get(path) ?? 0;
   }
@@ -108,7 +108,7 @@ export function workspaceTools(workspace: Workspace, options: WorkspaceToolsOpti
   return options.readOnly ? [listFiles, readFile] : [listFiles, readFile, writeFile];
 }
 
-// Тема 10.4, шаг 4: новый файл писать можно; существующий — только ту версию, которую агент прочитал.
+// T35, шаг 4: новый файл писать можно; существующий — только ту версию, которую агент прочитал.
 function checkFresh(workspace: Workspace, seen: Map<string, number>, path: string): void {
   throw new Error('TODO: шаг 4');
 }

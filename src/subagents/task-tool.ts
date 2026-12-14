@@ -24,7 +24,7 @@ export interface SubagentOptions {
   provider: Provider;
   /**
    * Инструменты ребёнка. task среди них не нужен: иначе ребёнок начнёт плодить своих детей.
-   * Функция — свой набор инструментов каждому ребёнку: так у каждого своя память о прочитанных файлах (тема 10.4).
+   * Функция — свой набор инструментов каждому ребёнку: так у каждого своя память о прочитанных файлах (T35).
    */
   toolbox: Toolbox | (() => Toolbox);
   system: string;
@@ -56,7 +56,7 @@ export function subagentResult(run: AgentRun): string {
   }
 }
 
-// Тема 10.4, шаг 1: функция — новый набор инструментов для каждого ребёнка.
+// T35, шаг 1: функция — новый набор инструментов для каждого ребёнка.
 export function resolveToolbox(toolbox: Toolbox | (() => Toolbox)): Toolbox {
   if (typeof toolbox === 'function') {
     throw new Error('TODO: шаг 1');
@@ -64,7 +64,7 @@ export function resolveToolbox(toolbox: Toolbox | (() => Toolbox)): Toolbox {
   return toolbox;
 }
 
-// Тема 10.4, шаг 3: сигнал ребёнка — сигнал родителя плюс свой таймаут. Сработал любой — ребёнок останавливается.
+// T35, шаг 3: сигнал ребёнка — сигнал родителя плюс свой таймаут. Сработал любой — ребёнок останавливается.
 export function childSignal(parent?: AbortSignal, timeout?: AbortSignal): AbortSignal | undefined {
   if (timeout) {
     throw new Error('TODO: шаг 3');
@@ -88,13 +88,13 @@ export function taskTool(options: SubagentOptions): Tool<TaskInput> {
         toolbox: resolveToolbox(toolbox),
         system,
         limits,
-        // Ctrl+C у родителя останавливает и ребёнка. С темы 10.4 — ещё и свой таймаут.
+        // Ctrl+C у родителя останавливает и ребёнка. С T35 — ещё и свой таймаут.
         signal: childSignal(ctx.signal, timeout),
         onEvent: onEvent && ((event) => onEvent(event, description)),
       });
       const run = await child.run(prompt);
       onRun?.(run, description);
-      // TODO: тема 10.4, шаг 3 — ребёнка остановил таймаут, а не родитель: брось Error «субагент не уложился в N мс».
+      // TODO: T35, шаг 3 — ребёнка остановил таймаут, а не родитель: брось Error «субагент не уложился в N мс».
       return subagentResult(run);
     },
   };
