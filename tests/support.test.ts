@@ -1,4 +1,4 @@
-// Тема 15.2: поведение агента поддержки — база знаний, источники, отказ, лимит шагов, эскалация.
+// T51: поведение агента поддержки — база знаний, источники, отказ, лимит шагов, эскалация.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
