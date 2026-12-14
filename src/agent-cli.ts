@@ -1,8 +1,8 @@
 // Агент в терминале.
 //   npm run agent                         разговор: задачи, /команды, Esc — остановить задачу
 //   npm run agent "задача"                разговор, начиная с задачи
-//   npm run agent -- -p "задача" --json   headless: одна задача без человека, JSON в stdout (тема 6.3)
-// Тема 11.3: к своим инструментам добавляются инструменты MCP-серверов из mcp.json.
+//   npm run agent -- -p "задача" --json   headless: одна задача без человека, JSON в stdout (T21)
+// T38: к своим инструментам добавляются инструменты MCP-серверов из mcp.json.
 import { Conversation } from './conversation.ts';
 import { calculator, currentTime } from './demo-tools.ts';
 import { parseCli, runHeadless, USAGE, USAGE_EXIT_CODE, UsageError, type CliMode } from './headless.ts';
@@ -33,7 +33,7 @@ try {
 const provider = llmProvider(loadConfig());
 const toolbox = new Toolbox({ maxResultChars: 2000 }).register(currentTime).register(calculator).register(wait);
 
-// Тема 11.3: инструменты MCP-серверов из mcp.json. Нет файла — агент работает только со своими.
+// T38: инструменты MCP-серверов из mcp.json. Нет файла — агент работает только со своими.
 // Служебные строки — в stderr: в headless stdout занят JSON-результатом.
 const mcp = await startMcpServers(toolbox, await loadMcpConfig());
 for (const { error } of mcp.failed) {

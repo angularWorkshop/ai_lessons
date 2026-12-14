@@ -1,5 +1,5 @@
 // Агент в терминале со стримингом: текст модели печатается по мере генерации, остальное — как в print-event.ts.
-// Куда печатать, задаёт out: обычно stdout, а в headless-режиме (тема 6.3) — stderr.
+// Куда печатать, задаёт out: обычно stdout, а в headless-режиме (T21) — stderr.
 import type { AgentEvent } from './agent.ts';
 
 type Out = Pick<NodeJS.WritableStream, 'write'>;
