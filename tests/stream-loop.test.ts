@@ -160,7 +160,7 @@ describe('Шаг 2 / Step 2. chatStream с инструментами', () => {
     assert.equal(calls[0].body.stream, true);
   });
 
-  it('без tools тело запроса и результат — как в теме 1.4', async () => {
+  it('без tools тело запроса и результат — как в T04', async () => {
     const calls = stubFetch(whole(answer));
     const result = await chatStream(config, messages, {}, () => {});
     assert.ok(!('tools' in calls[0].body) && !('tool_choice' in calls[0].body));
