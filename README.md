@@ -1,4 +1,4 @@
-# Тема 7.3 — AGENTS.md: слои system prompt
+# T24 — AGENTS.md: слои system prompt
 
 Задание — в описании практики на платформе. Коротко:
 
