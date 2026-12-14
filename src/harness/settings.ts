@@ -52,7 +52,7 @@ export const SettingsSchema = z
     mcpServers: z.record(z.string(), McpServerSchema).optional(),
     /** Папки со скиллами: у пользователя — от домашней папки, у проекта — от его корня. */
     skills: z.array(z.string()).optional(),
-    /** Тема 12.4: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
+    /** T42: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
     hooks: z
       .object({ PreToolUse: z.array(HookSchema).optional(), PostToolUse: z.array(HookSchema).optional() })
       .strict()
@@ -120,7 +120,7 @@ export function mergeSettings(layers: Settings[]): Settings {
     }
     if (layer.mcpServers) merged.mcpServers = { ...merged.mcpServers, ...layer.mcpServers };
     if (layer.skills) merged.skills = union(merged.skills, layer.skills);
-    // Тема 12.4: хуки — как правила, складываются. Сначала хуки пользователя, потом проекта.
+    // T42: хуки — как правила, складываются. Сначала хуки пользователя, потом проекта.
     if (layer.hooks) {
       const before = merged.hooks ?? {};
       merged.hooks = clean({
@@ -168,7 +168,7 @@ export async function loadSettings({ home, root }: { home: string; root: string 
     const settings = parseSettings(text, file);
     // Пути скиллов — сразу абсолютные: после слияния уже не узнать, из какого они слоя.
     if (settings.skills) settings.skills = settings.skills.map((dir) => path.resolve(base, dir));
-    // Тема 12.4: и модули хуков — по той же причине.
+    // T42: и модули хуков — по той же причине.
     for (const list of Object.values(settings.hooks ?? {})) {
       list.forEach((hook) => (hook.module = path.resolve(base, hook.module)));
     }
@@ -253,7 +253,7 @@ export function headlessPolicy(policy: Policy): Policy {
   };
 }
 
-// Тема 12.4: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
+// T42: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
 // одна правка settings.json или хука — и все запреты сняты. Ни правило allow, ни режим auto этого не меняют.
 export function protectHarness(policy: Policy): Policy {
   return (request) => {

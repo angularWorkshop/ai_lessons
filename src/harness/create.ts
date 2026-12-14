@@ -33,11 +33,11 @@ export interface HarnessSettings {
   /** Корень проекта: здесь работают инструменты, отсюда AGENTS.md, здесь .agent/memory.json. */
   root: string;
   provider: Provider;
-  /** Режим прав из темы 5.4. По умолчанию ask. */
+  /** Режим прав из T18. По умолчанию ask. */
   mode?: Mode;
-  /** Тема 12.2: своя политика вместо harnessPolicy(mode) — из настроек, для headless. */
+  /** T40: своя политика вместо harnessPolicy(mode) — из настроек, для headless. */
   policy?: Policy;
-  /** Тема 12.4: хуки до и после вызова инструмента. Пути к модулям — абсолютные. */
+  /** T42: хуки до и после вызова инструмента. Пути к модулям — абсолютные. */
   hooks?: HooksConfig;
   /** Как спросить человека. Не задан — спрашивать некого, и ответ всегда «нет». */
   confirm?: Confirm;
@@ -131,7 +131,7 @@ export interface SystemParts {
   subagents: boolean;
 }
 
-// Шаг 2: system prompt слоями — роль и правила, память, скиллы, план, а в конце AGENTS.md проекта (тема 7.3).
+// Шаг 2: system prompt слоями — роль и правила, память, скиллы, план, а в конце AGENTS.md проекта (T24).
 export async function harnessSystem({ root, skills, memory, subagents }: SystemParts): Promise<{ system: string; agentsFiles: string[] }> {
   const base: SystemPromptSpec = {
     role: HARNESS_ROLE,
@@ -148,7 +148,7 @@ export interface ToolboxParts {
   provider: Provider;
   mode: Mode;
   policy?: Policy;
-  /** Тема 12.4: загруженные хуки. Есть — инструменты идут через HookedToolbox. */
+  /** T42: загруженные хуки. Есть — инструменты идут через HookedToolbox. */
   hooks?: LoadedHook[];
   confirm?: Confirm;
   todos: TodoList;
@@ -160,7 +160,7 @@ export interface ToolboxParts {
 }
 
 // Шаг 3: инструменты с правами. Порядок постоянный: описания инструментов — начало каждого запроса,
-// а постоянный префикс кешируется (тема 8.2).
+// а постоянный префикс кешируется (T28).
 export function harnessToolbox(parts: ToolboxParts): GuardedToolbox {
   const { root, provider, todos, memory, skills } = parts;
   const guarded = {
@@ -168,7 +168,7 @@ export function harnessToolbox(parts: ToolboxParts): GuardedToolbox {
     policy: parts.policy ?? harnessPolicy(parts.mode),
     confirm: parts.confirm ?? (async () => 'no' as const),
   };
-  // Тема 12.4: с хуками — HookedToolbox, он же GuardedToolbox: права никуда не деваются.
+  // T42: с хуками — HookedToolbox, он же GuardedToolbox: права никуда не деваются.
   const toolbox = parts.hooks?.length ? new HookedToolbox({ ...guarded, hooks: parts.hooks, root }) : new GuardedToolbox(guarded);
   const tools = [...codeTools(root, parts.runCommand), todoWriteTool(todos), rememberTool(memory), ...skillTools(skills)];
   if (parts.subagents) {
