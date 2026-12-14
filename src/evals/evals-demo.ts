@@ -1,6 +1,6 @@
 // npm run evals — прогнать агента для кода на наборе задач из evals/tasks.
 // npm run evals -- --runs=1 --task=slugify,last-page --keep
-// Тема 14.3: прогоны с трейсами сохраняются в .agent/evals/<label>.jsonl. --variant — какую версию агента гонять.
+// T49: прогоны с трейсами сохраняются в .agent/evals/<label>.jsonl. --variant — какую версию агента гонять.
 import { parseArgs } from 'node:util';
 import { loadConfig } from '../llm.ts';
 import { llmProvider } from '../provider.ts';

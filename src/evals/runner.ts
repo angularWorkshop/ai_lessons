@@ -30,7 +30,7 @@ export interface TaskRun {
   ms: number;
   /** Рабочая копия, если её оставили для разбора (keep). */
   dir?: string;
-  /** Тема 14.3: что агент делал, по порядку. */
+  /** T49: что агент делал, по порядку. */
   trace?: TraceEvent[];
 }
 
@@ -57,7 +57,7 @@ export async function runTask(task: EvalTask, makeAgent: AgentFactory, options: 
   const workdir = await prepareWorkdir(task.fixture);
   try {
     const started = clock();
-    // Тема 14.3, шаг 1: подключи сюда recordTrace() и положи recorder.events в trace результата.
+    // T49, шаг 1: подключи сюда recordTrace() и положи recorder.events в trace результата.
     const run = await makeAgent(workdir.dir, (event) => onEvent?.(event)).run(task.prompt);
     const ms = clock() - started;
 
