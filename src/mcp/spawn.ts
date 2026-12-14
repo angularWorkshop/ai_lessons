@@ -15,7 +15,7 @@ export interface SpawnedPeer {
 
 export interface SpawnOptions extends PeerOptions {
   cwd?: string;
-  /** Окружение ребёнка. Не задано — весь process.env родителя. Для чужих серверов так не надо (тема 11.3). */
+  /** Окружение ребёнка. Не задано — весь process.env родителя. Для чужих серверов так не надо (T38). */
   env?: NodeJS.ProcessEnv;
 }
 
