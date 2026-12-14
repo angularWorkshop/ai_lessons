@@ -4,7 +4,7 @@ import type { Message, ToolCall, Usage } from './llm.ts';
 import type { Provider } from './provider.ts';
 import type { Toolbox, ToolResult } from './tools.ts';
 
-/** Почему агент остановился. done — модель ответила сама, остальное — разберём в теме 4.2. */
+/** Почему агент остановился. done — модель ответила сама, остальное — разберём в T12. */
 export type StopReason = 'done' | 'max_steps' | 'budget' | 'repeated_call' | 'truncated' | 'aborted' | 'error';
 
 /**
@@ -21,7 +21,7 @@ export type AgentEvent =
 export interface AgentLimits {
   /** Сколько раз агент может спросить модель за одну задачу. По умолчанию 20. */
   maxSteps?: number;
-  /** Бюджет токенов на задачу (вход + выход всех запросов). Тема 4.2. */
+  /** Бюджет токенов на задачу (вход + выход всех запросов). T12. */
   maxTokens?: number;
 }
 
@@ -31,7 +31,7 @@ export interface AgentOptions {
   /** System prompt. В историю не попадает: агент ставит его первым в каждый запрос. */
   system: string;
   limits?: AgentLimits;
-  /** Внешняя отмена. Тема 4.2. */
+  /** Внешняя отмена. T12. */
   signal?: AbortSignal;
   /** Единственный способ смотреть на агента снаружи: терминал, трейс, хуки. */
   onEvent?: (event: AgentEvent) => void;
@@ -104,7 +104,7 @@ export class Agent {
         messages.push({ role: 'tool', tool_call_id: call.id, content: toolResult.content });
       }
 
-      // Предохранитель: модель может звать инструменты бесконечно. Подробно — в теме 4.2.
+      // Предохранитель: модель может звать инструменты бесконечно. Подробно — в T12.
       if (steps >= maxSteps) {
         return stop('max_steps');
       }
