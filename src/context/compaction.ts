@@ -64,7 +64,7 @@ export function summaryMessage(summary: string): Message {
   return { role: 'user', content: `${SUMMARY_PREFIX}\n\n${summary}` };
 }
 
-/** Оценка размера сообщений — той же меркой, что и в теме 7.1. */
+/** Оценка размера сообщений — той же меркой, что и в T22. */
 export function estimateMessages(messages: Message[]): number {
   return messages.reduce((sum, message) => sum + estimateTokens(JSON.stringify(message)), 0);
 }
