@@ -13,7 +13,7 @@ export interface SupportAgentOptions {
   provider: Provider;
   /** Папка с данными: kb/ — статьи, tickets/ — обращения. */
   dataDir: string;
-  /** Сколько раз можно спросить модель на один вопрос. По умолчанию 6. Тема 15.2. */
+  /** Сколько раз можно спросить модель на один вопрос. По умолчанию 6. T51. */
   maxSteps?: number;
   /** Каждый исполненный вызов инструмента — для вывода в терминал и трейса. */
   onTool?: (event: ToolEvent) => void;
@@ -46,7 +46,7 @@ export function createSupportAgent(options: SupportAgentOptions): SupportAgent {
       const state: RunState = { question, read: new Set() };
       const toolbox = new Toolbox(supportTools(dataDir, state));
       const loop = await runLoop(question, { provider, toolbox, system: SYSTEM_PROMPT, onTool });
-      // Источники, отказ и номер обращения — тема 15.2. Пока клиент видит ответ модели как есть.
+      // Источники, отказ и номер обращения — T51. Пока клиент видит ответ модели как есть.
       return {
         answer: loop.text,
         draft: loop.text,

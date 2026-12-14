@@ -1,6 +1,6 @@
 // Три инструмента агента поддержки. Это и есть весь его доступ к миру:
 // искать и читать базу знаний и завести одно обращение. Ни записи файлов, ни команд.
-// В теме 15.1 — только то, что видит модель: имя, описание, схема. Работу инструменты получат в 15.2.
+// В T50 — только то, что видит модель: имя, описание, схема. Работу инструменты получат в 15.2.
 import { z } from 'zod';
 import type { Ticket } from './tickets.ts';
 import type { Tool } from './tools.ts';
@@ -31,7 +31,7 @@ export function supportTools(dataDir: string, state: RunState): Tool[] {
     description: 'Ищет статьи базы знаний по словам. Возвращает до 5 статей: путь, заголовок и строку, где нашлись слова.',
     schema: SearchArgs,
     async run() {
-      throw new Error('TODO: тема 15.2, шаг 1');
+      throw new Error('TODO: T51, шаг 1');
     },
   };
 
@@ -40,7 +40,7 @@ export function supportTools(dataDir: string, state: RunState): Tool[] {
     description: 'Читает статью базы знаний целиком. Отвечать клиенту можно только по прочитанным статьям.',
     schema: ReadArgs,
     async run() {
-      throw new Error('TODO: тема 15.2, шаг 1');
+      throw new Error('TODO: T51, шаг 1');
     },
   };
 
@@ -49,7 +49,7 @@ export function supportTools(dataDir: string, state: RunState): Tool[] {
     description: 'Передаёт вопрос специалисту поддержки: заводит обращение и возвращает его номер. Одно обращение на вопрос.',
     schema: TicketArgs,
     async run() {
-      throw new Error('TODO: тема 15.2, шаг 4');
+      throw new Error('TODO: T51, шаг 4');
     },
   };
 
