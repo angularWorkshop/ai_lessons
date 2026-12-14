@@ -65,13 +65,13 @@ export interface AnthropicRequest {
   tools?: AnthropicTool[];
   tool_choice?: { type: 'auto' | 'any' | 'none' };
   output_config?: { format: { type: 'json_schema'; schema: Record<string, unknown> } };
-  /** Тема 8.2: автоматический кеш. Anthropic сам ставит точку кеша на последний блок запроса. */
+  /** T28: автоматический кеш. Anthropic сам ставит точку кеша на последний блок запроса. */
   cache_control?: { type: 'ephemeral' };
 }
 
 /** Настройки, которых нет в ChatOptions: они есть только у Anthropic. */
 export interface AnthropicSettings {
-  /** Тема 8.2: включить кеш префикса. У Anthropic он работает, только если его попросить. */
+  /** T28: включить кеш префикса. У Anthropic он работает, только если его попросить. */
   promptCache?: boolean;
 }
 
@@ -157,7 +157,7 @@ export function toAnthropicMessages(history: Message[]): { system?: string; mess
   return { ...(system.length > 0 ? { system: system.join('\n\n') } : {}), messages };
 }
 
-// В нашей истории аргументы — строка, и модель иногда пишет её кривой (тема 3.3).
+// В нашей истории аргументы — строка, и модель иногда пишет её кривой (T10).
 // Anthropic ждёт объект. Вызов с кривыми аргументами всё равно не исполнился, а модель уже получила ошибку.
 function parseInput(args: string): Record<string, unknown> {
   try {
@@ -207,7 +207,7 @@ export function toAnthropicRequest(
     throw new Error('У Anthropic нет режима «любой JSON»: передай responseFormat с json_schema');
   }
 
-  // Тема 8.2: одна точка кеша на конце запроса. Следующий шаг агента прочитает из кеша всё, что было до неё.
+  // T28: одна точка кеша на конце запроса. Следующий шаг агента прочитает из кеша всё, что было до неё.
   if (settings.promptCache) {
     request.cache_control = { type: 'ephemeral' };
   }
@@ -249,7 +249,7 @@ export function fromAnthropicResponse(data: AnthropicResponse): ChatResult {
       // Наш input — весь вход, как prompt_tokens у OpenAI. У Anthropic он разложен на три поля.
       input: (usage?.input_tokens ?? 0) + (usage?.cache_creation_input_tokens ?? 0) + (usage?.cache_read_input_tokens ?? 0),
       output: usage?.output_tokens ?? 0,
-      // Тема 8.2: из кеша — только чтение. Запись в кеш у Anthropic стоит дороже обычного входа.
+      // T28: из кеша — только чтение. Запись в кеш у Anthropic стоит дороже обычного входа.
       ...(usage?.cache_read_input_tokens ? { cached: usage.cache_read_input_tokens } : {}),
     },
     toolCalls,
