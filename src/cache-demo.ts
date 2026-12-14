@@ -12,7 +12,7 @@ import { Toolbox } from './tools.ts';
 const PRICE: Price = { inputPerMillion: 0.03, outputPerMillion: 0.13 };
 const PRICE_WITH_CACHE: Price = { ...PRICE, cachedInputPerMillion: 0.006 };
 
-// Правила проекта, как в AGENTS.md (тема 7.3). Они длинные и одинаковые в каждом запросе — это и есть префикс.
+// Правила проекта, как в AGENTS.md (T24). Они длинные и одинаковые в каждом запросе — это и есть префикс.
 const RULES = `Правила проекта.
 Код:
 - TypeScript в строгом режиме, без any и без ts-ignore. Типы на границах модулей описывай явно.
