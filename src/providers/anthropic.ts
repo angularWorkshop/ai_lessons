@@ -65,13 +65,13 @@ export interface AnthropicRequest {
   tools?: AnthropicTool[];
   tool_choice?: { type: 'auto' | 'any' | 'none' };
   output_config?: { format: { type: 'json_schema'; schema: Record<string, unknown> } };
-  /** Тема 8.2: автоматический кеш. Anthropic сам ставит точку кеша на последний блок запроса. */
+  /** T28: автоматический кеш. Anthropic сам ставит точку кеша на последний блок запроса. */
   cache_control?: { type: 'ephemeral' };
 }
 
 /** Настройки, которых нет в ChatOptions: они есть только у Anthropic. */
 export interface AnthropicSettings {
-  /** Тема 8.2: включить кеш префикса. У Anthropic он работает, только если его попросить. */
+  /** T28: включить кеш префикса. У Anthropic он работает, только если его попросить. */
   promptCache?: boolean;
 }
 
@@ -157,7 +157,7 @@ export function toAnthropicMessages(history: Message[]): { system?: string; mess
   return { ...(system.length > 0 ? { system: system.join('\n\n') } : {}), messages };
 }
 
-// В нашей истории аргументы — строка, и модель иногда пишет её кривой (тема 3.3).
+// В нашей истории аргументы — строка, и модель иногда пишет её кривой (T10).
 // Anthropic ждёт объект. Вызов с кривыми аргументами всё равно не исполнился, а модель уже получила ошибку.
 function parseInput(args: string): Record<string, unknown> {
   try {
