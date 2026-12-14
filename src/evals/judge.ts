@@ -91,7 +91,7 @@ export function criteriaProblem(rubric: Rubric, criteria: CriterionVerdict[]): s
   return problems.length > 0 ? `${problems.join('; ')}. Нужны ровно эти id: ${expected.join(', ')}` : null;
 }
 
-// Шаг 2: один вердикт. response_format по схеме, проверка, одна попытка починки — как askJson из темы 2.2.
+// Шаг 2: один вердикт. response_format по схеме, проверка, одна попытка починки — как askJson из T06.
 export async function judge(provider: Provider, rubric: Rubric, item: JudgeItem): Promise<Verdict> {
   const responseFormat = jsonSchemaFormat(VerdictSchema, 'verdict');
   let messages = judgeMessages(rubric, item);
@@ -195,7 +195,7 @@ export async function comparePair(provider: Provider, rubric: Rubric, context: s
 /** Пример с разметкой человека: expected — true, если ответ хороший. */
 export type LabeledCase = EvalCase<JudgeItem, boolean>;
 
-// Шаг 4: калибровка — тот же runEval из темы 2.3. «Правильный ответ» — вердикт человека.
+// Шаг 4: калибровка — тот же runEval из T07. «Правильный ответ» — вердикт человека.
 export function calibrate(cases: LabeledCase[], verdict: (item: JudgeItem) => Promise<boolean>): Promise<EvalReport<boolean>> {
   return runEval(cases, verdict);
 }
@@ -212,7 +212,7 @@ export interface Agreement {
   errors: number;
 }
 
-// Шаг 4: две ошибки судьи считаем отдельно, как пропуски и ложные срабатывания в теме 9.3.
+// Шаг 4: две ошибки судьи считаем отдельно, как пропуски и ложные срабатывания в T31.
 export function agreement(report: EvalReport<boolean>): Agreement {
   const stats: Agreement = { agree: 0, checked: 0, falsePass: 0, falseFail: 0, errors: 0 };
   for (const result of report.results) {

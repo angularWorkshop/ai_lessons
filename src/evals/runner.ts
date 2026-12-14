@@ -30,7 +30,7 @@ export interface TaskRun {
   ms: number;
   /** Рабочая копия, если её оставили для разбора (keep). */
   dir?: string;
-  /** Тема 14.3: что агент делал, по порядку. */
+  /** T49: что агент делал, по порядку. */
   trace?: TraceEvent[];
 }
 
@@ -57,7 +57,7 @@ export async function runTask(task: EvalTask, makeAgent: AgentFactory, options: 
   const workdir = await prepareWorkdir(task.fixture);
   try {
     const started = clock();
-    // Тема 14.3: трейс пишется всегда, onEvent снаружи получает те же события. Время в трейсе — по настоящим часам.
+    // T49: трейс пишется всегда, onEvent снаружи получает те же события. Время в трейсе — по настоящим часам.
     const recorder = recordTrace();
     const run = await makeAgent(workdir.dir, (event) => {
       recorder.onEvent(event);

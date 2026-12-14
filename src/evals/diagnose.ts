@@ -24,7 +24,7 @@ export const FINDING_LABELS: Record<FindingKind, string> = {
 /** Столько одинаковых вызовов с одинаковым результатом — уже круг, а не работа. */
 export const LOOP_REPEATS = 3;
 
-/** Метки обрезки из наших инструментов: Toolbox (тема 3.2), run_command (5.3), read_file (5.1). */
+/** Метки обрезки из наших инструментов: Toolbox (T09), run_command (5.3), read_file (5.1). */
 const TRUNCATION_MARKS = ['…[обрезано', '…[пропущено', '…[строка обрезана]'];
 
 const firstLine = (text: string) => text.split('\n')[0].slice(0, 120);

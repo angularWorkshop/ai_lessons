@@ -21,7 +21,7 @@ export interface CodeAgentOptions {
   limits?: AgentLimits;
 }
 
-/** Тема 14.3: версии агента для сравнения на одном наборе. base — агент как есть. */
+/** T49: версии агента для сравнения на одном наборе. base — агент как есть. */
 export const VARIANTS: Record<string, CodeAgentOptions> = {
   base: {},
   // Трейсы показали: агент читает и правит файлы по одному за шаг, а каждый шаг заново отправляет всю историю.
