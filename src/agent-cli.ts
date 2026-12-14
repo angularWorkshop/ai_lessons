@@ -1,7 +1,7 @@
 // Агент в терминале.
 //   npm run agent                         разговор: задачи, /команды, Esc — остановить задачу
 //   npm run agent "задача"                разговор, начиная с задачи
-//   npm run agent -- -p "задача" --json   headless: одна задача без человека, JSON в stdout (тема 6.3)
+//   npm run agent -- -p "задача" --json   headless: одна задача без человека, JSON в stdout (T21)
 import { Conversation } from './conversation.ts';
 import { calculator, currentTime } from './demo-tools.ts';
 import { parseCli, runHeadless, USAGE, USAGE_EXIT_CODE, UsageError, type CliMode } from './headless.ts';
