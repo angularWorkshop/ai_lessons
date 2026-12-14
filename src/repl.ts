@@ -42,7 +42,7 @@ async function runTask(conversation: Conversation, task: string): Promise<void> 
   }
 }
 
-/** Тема 12.6: свои команды. Не задано — команды из commands.ts, как раньше. */
+/** T44: свои команды. Не задано — команды из commands.ts, как раньше. */
 export interface ReplOptions {
   command?: (line: string) => CommandResult | undefined | Promise<CommandResult | undefined>;
 }

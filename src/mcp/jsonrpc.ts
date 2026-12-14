@@ -110,7 +110,7 @@ export interface PeerOptions {
 
 export interface RequestOptions {
   timeoutMs?: number;
-  /** Отмена: перестать ждать и сказать другой стороне notifications/cancelled. Добавлено в теме 11.3. */
+  /** Отмена: перестать ждать и сказать другой стороне notifications/cancelled. Добавлено в T38. */
   signal?: AbortSignal;
 }
 
