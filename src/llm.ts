@@ -3,7 +3,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { ToolCallBuffer, type ToolCallDelta } from './tool-call-deltas.ts';
 
-// Сообщение истории. С темы 3.1 их четыре вида: у ответа модели может не быть текста,
+// Сообщение истории. С T08 их четыре вида: у ответа модели может не быть текста,
 // зато быть вызовы инструментов, а результат инструмента приходит с ролью tool.
 export type Message =
   | { role: 'system' | 'user'; content: string }
@@ -55,7 +55,7 @@ export interface ChatOptions {
   toolChoice?: 'auto' | 'none' | 'required';
   /** Формат ответа: обычный текст, любой JSON или JSON по схеме. Не задан — поле не отправляется. */
   responseFormat?: ResponseFormat;
-  /** Тема 7.5: рассуждения перед ответом. Не задано — поле не отправляется, модель отвечает как раньше. */
+  /** T26: рассуждения перед ответом. Не задано — поле не отправляется, модель отвечает как раньше. */
   reasoning?: ReasoningOptions;
 }
 
@@ -83,13 +83,13 @@ export type ResponseFormat =
 export interface Usage {
   input: number;
   output: number;
-  /** Тема 7.5: сколько из output ушло на рассуждения. Есть, только если модель рассуждала. */
+  /** T26: сколько из output ушло на рассуждения. Есть, только если модель рассуждала. */
   reasoning?: number;
-  /** Тема 8.2: сколько токенов из input провайдер прочитал из кеша. Нет кеша — нет поля. */
+  /** T28: сколько токенов из input провайдер прочитал из кеша. Нет кеша — нет поля. */
   cached?: number;
 }
 
-// Ответ текстом. Столько возвращает chatStream без tools — как в теме 1.4.
+// Ответ текстом. Столько возвращает chatStream без tools — как в T04.
 export interface TextResult {
   text: string;
   finishReason: string;
@@ -98,7 +98,7 @@ export interface TextResult {
 }
 
 export interface ChatResult extends TextResult {
-  /** Тема 7.5: текст рассуждений, если модель их прислала. В историю он не попадает. */
+  /** T26: текст рассуждений, если модель их прислала. В историю он не попадает. */
   reasoning?: string;
   /** Что модель попросила вызвать. Пустой массив — инструменты не нужны, ответ в text. */
   toolCalls: ToolCall[];
@@ -109,7 +109,7 @@ export interface ChatResult extends TextResult {
 export interface Price {
   inputPerMillion: number;
   outputPerMillion: number;
-  /** Тема 8.2: цена входа, прочитанного из кеша. Не задана — кешированные токены идут по обычной цене. */
+  /** T28: цена входа, прочитанного из кеша. Не задана — кешированные токены идут по обычной цене. */
   cachedInputPerMillion?: number;
 }
 
@@ -152,7 +152,7 @@ interface ChatCompletionResponse {
 // Один кусочек стрима (chat.completion.chunk). Последний, с usage, может прийти с пустым choices.
 interface ChatCompletionChunk {
   choices: {
-    // С темы 6.1: вызовы инструментов тоже приходят по кусочкам.
+    // С T19: вызовы инструментов тоже приходят по кусочкам.
     delta: { content?: string | null; tool_calls?: ToolCallDelta[] };
     finish_reason: string | null;
   }[];
@@ -163,7 +163,7 @@ interface ChatCompletionChunk {
   } | null;
 }
 
-// Тема 8.2: cached_tokens — часть prompt_tokens, которую провайдер прочитал из кеша.
+// T28: cached_tokens — часть prompt_tokens, которую провайдер прочитал из кеша.
 interface PromptTokensDetails {
   cached_tokens?: number;
 }
@@ -280,7 +280,7 @@ async function chatOnce(config: LlmConfig, messages: Message[], options: ChatOpt
     arguments: call.function.arguments,
   }));
 
-  // Тема 7.5: рассуждения — часть output, но знать их долю нужно отдельно. Нет рассуждений — нет и полей.
+  // T26: рассуждения — часть output, но знать их долю нужно отдельно. Нет рассуждений — нет и полей.
   const reasoningTokens = data.usage?.completion_tokens_details?.reasoning_tokens ?? 0;
   const reasoning = choice.message.reasoning;
 
@@ -369,7 +369,7 @@ export async function chat(config: LlmConfig, messages: Message[], options: Chat
 }
 
 export function estimateCost(usage: Usage, price: Price): number {
-  // Тема 8.2: кешированная часть входа — по своей цене. Цены кеша нет — весь вход по обычной.
+  // T28: кешированная часть входа — по своей цене. Цены кеша нет — весь вход по обычной.
   const cached = price.cachedInputPerMillion === undefined ? 0 : Math.min(usage.cached ?? 0, usage.input);
   return (
     ((usage.input - cached) * price.inputPerMillion + cached * (price.cachedInputPerMillion ?? 0) + usage.output * price.outputPerMillion) /
