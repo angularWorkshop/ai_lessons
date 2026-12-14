@@ -162,7 +162,7 @@ export class Agent {
 
       let result: ChatResult;
       try {
-        // Шаг 2 (тема 7.1): если задан prepareMessages, модель должна увидеть то, что он вернул.
+        // Шаг 2 (T22): если задан prepareMessages, модель должна увидеть то, что он вернул.
         result = await this.#ask([{ role: 'system', content: system }, ...messages], {
           // Описания инструментов остаются: в истории есть их вызовы. toolChoice: 'none' запрещает новые.
           tools,
