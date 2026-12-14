@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { watch, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
 
 let running = false;
 let pending = false;
@@ -28,13 +28,43 @@ function check() {
   });
 }
 
-// Следим за папками, а не файлами: редакторы сохраняют через замену файла.
-for (const directory of ['src', 'tests']) {
-  watch(directory, () => {
-    clearTimeout(timer);
-    timer = setTimeout(check, 150);
+// Раз в полсекунды сравниваем время изменения файлов: так видны правки во вложенных папках и новые файлы.
+const WATCHED = ['src', 'tests', 'skills', 'evals', 'data'];
+
+function listFiles(dir) {
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  return entries.flatMap((entry) => {
+    const path = `${dir}/${entry.name}`;
+    return entry.isDirectory() ? listFiles(path) : [path];
   });
 }
+
+function snapshot() {
+  return WATCHED.flatMap(listFiles)
+    .map((path) => {
+      try {
+        const info = statSync(path);
+        return `${path}:${info.mtimeMs}:${info.size}`;
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+}
+
+let known = snapshot();
+setInterval(() => {
+  const current = snapshot();
+  if (current === known) return;
+  known = current;
+  clearTimeout(timer);
+  timer = setTimeout(check, 150);
+}, 500);
 // Метка для платформы: WebContainer запущен, можно класть в проект .env с ключом к модели.
 writeFileSync('.edutec-ready', '');
 console.log(`Node ${process.version}`);
