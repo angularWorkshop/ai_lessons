@@ -36,11 +36,11 @@ export interface HarnessSettings {
   /** Корень проекта: здесь работают инструменты, отсюда AGENTS.md, здесь .agent/memory.json. */
   root: string;
   provider: Provider;
-  /** Режим прав из темы 5.4. По умолчанию ask. */
+  /** Режим прав из T18. По умолчанию ask. */
   mode?: Mode;
-  /** Тема 12.2: своя политика вместо harnessPolicy(mode) — из настроек, для headless. */
+  /** T40: своя политика вместо harnessPolicy(mode) — из настроек, для headless. */
   policy?: Policy;
-  /** Тема 12.4: хуки до и после вызова инструмента. Пути к модулям — абсолютные. */
+  /** T42: хуки до и после вызова инструмента. Пути к модулям — абсолютные. */
   hooks?: HooksConfig;
   /** Как спросить человека. Не задан — спрашивать некого, и ответ всегда «нет». */
   confirm?: Confirm;
@@ -59,11 +59,11 @@ export interface HarnessSettings {
   /** События субагентов с именем подзадачи. */
   onSubagentEvent?: (event: AgentEvent, description: string) => void;
   onCompact?: (event: CompactEvent) => void;
-  /** Тема 12.5: трейс. Получает все события, сводки и задачи вместе с onEvent, onSubagentEvent и onCompact. */
+  /** T43: трейс. Получает все события, сводки и задачи вместе с onEvent, onSubagentEvent и onCompact. */
   tracer?: Tracer;
-  /** Тема 12.6: снимки файлов перед правками — для /rewind и восстановления после падения. */
+  /** T44: снимки файлов перед правками — для /rewind и восстановления после падения. */
   checkpoints?: CheckpointStore;
-  /** Тема 12.6: бюджет сессии в деньгах. Через него ходят агент, субагенты и сводки. */
+  /** T44: бюджет сессии в деньгах. Через него ходят агент, субагенты и сводки. */
   budget?: CostBudget;
   /** Тесты подменяют spawn у run_command и параметры MCP. */
   runCommand?: RunCommandOptions;
@@ -140,7 +140,7 @@ export interface SystemParts {
   subagents: boolean;
 }
 
-// Шаг 2: system prompt слоями — роль и правила, память, скиллы, план, а в конце AGENTS.md проекта (тема 7.3).
+// Шаг 2: system prompt слоями — роль и правила, память, скиллы, план, а в конце AGENTS.md проекта (T24).
 export async function harnessSystem({ root, skills, memory, subagents }: SystemParts): Promise<{ system: string; agentsFiles: string[] }> {
   const base: SystemPromptSpec = {
     role: HARNESS_ROLE,
@@ -157,9 +157,9 @@ export interface ToolboxParts {
   provider: Provider;
   mode: Mode;
   policy?: Policy;
-  /** Тема 12.4: загруженные хуки. Есть — инструменты идут через HookedToolbox. */
+  /** T42: загруженные хуки. Есть — инструменты идут через HookedToolbox. */
   hooks?: LoadedHook[];
-  /** Тема 12.6: снимок перед каждой правкой edit_file. */
+  /** T44: снимок перед каждой правкой edit_file. */
   checkpoints?: CheckpointStore;
   confirm?: Confirm;
   todos: TodoList;
@@ -171,7 +171,7 @@ export interface ToolboxParts {
 }
 
 // Шаг 3: инструменты с правами. Порядок постоянный: описания инструментов — начало каждого запроса,
-// а постоянный префикс кешируется (тема 8.2).
+// а постоянный префикс кешируется (T28).
 export function harnessToolbox(parts: ToolboxParts): GuardedToolbox {
   const { root, provider, todos, memory, skills } = parts;
   const guarded = {
@@ -179,9 +179,9 @@ export function harnessToolbox(parts: ToolboxParts): GuardedToolbox {
     policy: parts.policy ?? harnessPolicy(parts.mode),
     confirm: parts.confirm ?? (async () => 'no' as const),
   };
-  // Тема 12.4: с хуками — HookedToolbox, он же GuardedToolbox: права никуда не деваются.
+  // T42: с хуками — HookedToolbox, он же GuardedToolbox: права никуда не деваются.
   const toolbox = parts.hooks?.length ? new HookedToolbox({ ...guarded, hooks: parts.hooks, root }) : new GuardedToolbox(guarded);
-  // Тема 12.6: edit_file — через checkpoint. Обёртка над Tool: сам инструмент о снимках не знает.
+  // T44: edit_file — через checkpoint. Обёртка над Tool: сам инструмент о снимках не знает.
   const code = codeTools(root, parts.runCommand).map((tool) =>
     tool.name === 'edit_file' && parts.checkpoints ? checkpointed(tool as Tool<{ path: string }>, parts.checkpoints) : tool,
   );
@@ -201,7 +201,7 @@ export function harnessToolbox(parts: ToolboxParts): GuardedToolbox {
   return toolbox;
 }
 
-// Тема 12.5: два наблюдателя на одном колбэке — терминал и трейс.
+// T43: два наблюдателя на одном колбэке — терминал и трейс.
 function both<A extends unknown[]>(a?: (...args: A) => void, b?: (...args: A) => void): ((...args: A) => void) | undefined {
   if (!a || !b) return a ?? b;
   return (...args) => {
@@ -214,7 +214,7 @@ function both<A extends unknown[]>(a?: (...args: A) => void, b?: (...args: A) =>
 export async function createHarness(settings: HarnessSettings): Promise<Harness> {
   const root = path.resolve(settings.root);
   const { mode = 'ask', subagents = true, tracer, checkpoints } = settings;
-  // Тема 12.6: один провайдер с бюджетом на всех — агента, субагентов и Compactor.
+  // T44: один провайдер с бюджетом на всех — агента, субагентов и Compactor.
   const provider = settings.budget ? withCostBudget(settings.provider, settings.budget) : settings.provider;
 
   const memory = new MemoryStore(path.join(root, MEMORY_FILE));
