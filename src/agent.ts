@@ -162,7 +162,7 @@ export class Agent {
 
       let result: ChatResult;
       try {
-        // Тема 7.1: без prepareMessages модель видит историю как есть. Ошибка внутри — как ошибка провайдера.
+        // T22: без prepareMessages модель видит историю как есть. Ошибка внутри — как ошибка провайдера.
         const outgoing = prepareMessages ? await prepareMessages([...messages], { step: steps, signal }) : messages;
         result = await this.#ask([{ role: 'system', content: system }, ...outgoing], {
           // Описания инструментов остаются: в истории есть их вызовы. toolChoice: 'none' запрещает новые.
@@ -182,7 +182,7 @@ export class Agent {
 
       usage.input += result.usage.input;
       usage.output += result.usage.output;
-      // Тема 8.2: кеш суммируем, только если он был. Без него usage остаётся { input, output }.
+      // T28: кеш суммируем, только если он был. Без него usage остаётся { input, output }.
       if (result.usage.cached) {
         usage.cached = (usage.cached ?? 0) + result.usage.cached;
       }
