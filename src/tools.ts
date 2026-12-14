@@ -19,7 +19,7 @@ export interface Tool<A = any> {
   run(args: A, ctx: ToolContext): Promise<string>;
 }
 
-// zod → JSON Schema (тема 3.2).
+// zod → JSON Schema (T09).
 // io: 'input' — схема того, что присылает модель: поле с .default() для неё необязательно.
 // $schema модели не нужен: это лишние токены в каждом запросе.
 export function toParameters(name: string, schema: z.ZodType): Record<string, unknown> {
