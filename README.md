@@ -1,9 +1,133 @@
-# Practical AI: assistants, agents, and local models
+# Уроки курса «AI Pro: разработка агентов» на edutec
 
-50 RU/EN lessons in 14 sections. 26 policy labs and 24 executable JavaScript labs, plus real CPU training and optional local inference / GPU transfer.
+> Это практика к курсу **[«AI Pro: разработка агентов» на edutec](https://courses.edutec.it.com/ai/home)**. Теория, задания и встроенный редактор — на платформе: [courses.edutec.it.com](https://courses.edutec.it.com).
 
-Course: https://courses.edutec.it.com/ai/home
+У каждого упражнения две ветки: `lesson-…` — стартовый код, он открывается в StackBlitz; `answer-…` — эталонное решение.
+Тесты запускаются сами после загрузки StackBlitz.
 
-See [lab instructions](ai_lessons/README.md), [JavaScript bridge](ai_lessons/CODING_PRIMER.md), and [release boundaries](course_authoring/ai/RELEASE.md).
+## Раздел 1. Как устроена LLM
 
-Run `npm test --prefix ai_lessons` and `node course_authoring/ai/verify.mjs`. No paid API or automatic weight download in browser labs.
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 01 | [Клиент к LLM: первый запрос](https://courses.edutec.it.com/ai/section/4758f7b4-944b-42d7-acea-11df313e53e3/exercise/d55b8960-fc8a-4d54-bd0d-0930e089d51c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-01-exercise-01-first-request) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-01-exercise-01-first-request) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-01-exercise-01-first-request) |
+| 02 | [Сессия чата с историей](https://courses.edutec.it.com/ai/section/4758f7b4-944b-42d7-acea-11df313e53e3/exercise/7717ae52-3c26-4bf2-abb1-ce8390e040ed) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-02-exercise-01-chat-history) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-02-exercise-01-chat-history) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-02-exercise-01-chat-history) |
+| 03 | [Таймауты, отмена и повторы](https://courses.edutec.it.com/ai/section/4758f7b4-944b-42d7-acea-11df313e53e3/exercise/c74de404-a1b1-4507-80f2-516a16f2fb48) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-03-exercise-01-reliable-client) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-03-exercise-01-reliable-client) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-03-exercise-01-reliable-client) |
+| 04 | [Свой разбор SSE-стрима](https://courses.edutec.it.com/ai/section/4758f7b4-944b-42d7-acea-11df313e53e3/exercise/4757e416-75d1-4b2d-8d4b-1c7fcd271386) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-04-exercise-01-streaming) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-04-exercise-01-streaming) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-04-exercise-01-streaming) |
+
+## Раздел 2. Промпт как интерфейс
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 05 | [Сборка system prompt из секций](https://courses.edutec.it.com/ai/section/739ff295-d62a-431e-956d-9aa56b3ff618/exercise/005594a4-b487-468b-81f8-ea443d2ac240) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-05-exercise-01-system-prompt) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-05-exercise-01-system-prompt) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-05-exercise-01-system-prompt) |
+| 06 | [askJson: JSON по схеме с починкой](https://courses.edutec.it.com/ai/section/739ff295-d62a-431e-956d-9aa56b3ff618/exercise/592b86b3-4e46-45b1-8a08-15bb7044b9fc) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-06-exercise-01-structured-output) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-06-exercise-01-structured-output) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-06-exercise-01-structured-output) |
+| 07 | [Свой маленький eval](https://courses.edutec.it.com/ai/section/739ff295-d62a-431e-956d-9aa56b3ff618/exercise/96dcd049-d504-4608-b735-e40156fa4876) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-07-exercise-01-few-shot-eval) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-07-exercise-01-few-shot-eval) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-07-exercise-01-few-shot-eval) |
+
+## Раздел 3. Tool calling: модель просит, программа делает
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 08 | [Один круг tool calling вручную](https://courses.edutec.it.com/ai/section/e02834ef-b6fa-4c15-b628-47e1d9d218e7/exercise/85c01e1a-8839-484f-a54d-fc36a9bd4b63) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-08-exercise-01-tool-calls) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-08-exercise-01-tool-calls) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-08-exercise-01-tool-calls) |
+| 09 | [Реестр инструментов со схемами из zod](https://courses.edutec.it.com/ai/section/e02834ef-b6fa-4c15-b628-47e1d9d218e7/exercise/383809d1-2b83-4547-80e3-5b4f59e398ae) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-09-exercise-01-tools) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-09-exercise-01-tools) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-09-exercise-01-tools) |
+| 10 | [execute, который никогда не падает](https://courses.edutec.it.com/ai/section/e02834ef-b6fa-4c15-b628-47e1d9d218e7/exercise/8447528e-29d6-483d-9f9f-424a3d52cbda) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-10-exercise-01-tool-errors) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-10-exercise-01-tool-errors) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-10-exercise-01-tool-errors) |
+
+## Раздел 4. Цикл агента
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 11 | [Класс Agent и его цикл](https://courses.edutec.it.com/ai/section/45b444a0-2086-41cd-af0c-dd8dd8826ba8/exercise/250de2d5-ef92-431d-8926-36e902c047de) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-11-exercise-01-agent-loop) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-11-exercise-01-agent-loop) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-11-exercise-01-agent-loop) |
+| 12 | [Агент, который умеет остановиться](https://courses.edutec.it.com/ai/section/45b444a0-2086-41cd-af0c-dd8dd8826ba8/exercise/cffa29bc-d71a-4870-8486-92b5cf377fc9) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-12-exercise-01-limits) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-12-exercise-01-limits) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-12-exercise-01-limits) |
+| 13 | [Свои тесты агента на записанных ответах](https://courses.edutec.it.com/ai/section/45b444a0-2086-41cd-af0c-dd8dd8826ba8/exercise/eb57c990-1b7e-4c71-9b20-937df4a6ffa5) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-13-exercise-01-scripted-provider) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-13-exercise-01-scripted-provider) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-13-exercise-01-scripted-provider) |
+| 14 | [Параллельные вызовы без путаницы в истории](https://courses.edutec.it.com/ai/section/45b444a0-2086-41cd-af0c-dd8dd8826ba8/exercise/4e5c310f-8428-41e0-8725-60db6872b948) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-14-exercise-01-parallel-tools) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-14-exercise-01-parallel-tools) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-14-exercise-01-parallel-tools) |
+
+## Раздел 5. Инструменты для кода
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 15 | [Инструменты чтения проекта](https://courses.edutec.it.com/ai/section/e6901e7b-b005-4289-b5eb-9debad69554c/exercise/3de996af-b212-4e05-9d2b-cec3eb4de5ef) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-15-exercise-01-read-tools) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-15-exercise-01-read-tools) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-15-exercise-01-read-tools) |
+| 16 | [Точечная правка файла](https://courses.edutec.it.com/ai/section/e6901e7b-b005-4289-b5eb-9debad69554c/exercise/a19df2a4-aafc-4032-96f3-b08fc06e8243) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-16-exercise-01-edit-file) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-16-exercise-01-edit-file) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-16-exercise-01-edit-file) |
+| 17 | [Инструмент run_command](https://courses.edutec.it.com/ai/section/e6901e7b-b005-4289-b5eb-9debad69554c/exercise/3256cc07-3fbd-4008-9164-aa9cf246db4d) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-17-exercise-01-run-command) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-17-exercise-01-run-command) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-17-exercise-01-run-command) |
+| 18 | [Права и подтверждение в терминале](https://courses.edutec.it.com/ai/section/e6901e7b-b005-4289-b5eb-9debad69554c/exercise/a0cab5d0-5470-4e7a-ac76-5371fa2f8a61) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-18-exercise-01-permissions) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-18-exercise-01-permissions) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-18-exercise-01-permissions) |
+
+## Раздел 6. Интерфейс агента
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 19 | [Сборка tool_calls из кусочков](https://courses.edutec.it.com/ai/section/f100c062-0203-4d83-a0a8-94ce4c01aa4d/exercise/4a0c13e5-5dae-4f64-ac95-1afb85904d12) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-19-exercise-01-streaming-loop) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-19-exercise-01-streaming-loop) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-19-exercise-01-streaming-loop) |
+| 20 | [Отмена шага без порчи истории](https://courses.edutec.it.com/ai/section/f100c062-0203-4d83-a0a8-94ce4c01aa4d/exercise/37fe8af0-02ff-429e-baa2-cd7f4d43922e) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-20-exercise-01-interrupt) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-20-exercise-01-interrupt) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-20-exercise-01-interrupt) |
+| 21 | [REPL и запуск без человека](https://courses.edutec.it.com/ai/section/f100c062-0203-4d83-a0a8-94ce4c01aa4d/exercise/34df9009-95de-4962-b982-049a90f88c87) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-21-exercise-01-commands-headless) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-21-exercise-01-commands-headless) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-21-exercise-01-commands-headless) |
+
+## Раздел 7. Контекст
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 22 | [Учёт и сжатие результатов инструментов](https://courses.edutec.it.com/ai/section/cbcb28a0-79ab-4826-8360-b594c072e22a/exercise/d4649351-8fe2-4978-bc7d-cadca1291c89) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-22-exercise-01-context-budget) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-22-exercise-01-context-budget) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-22-exercise-01-context-budget) |
+| 23 | [Сводка старой части истории](https://courses.edutec.it.com/ai/section/cbcb28a0-79ab-4826-8360-b594c072e22a/exercise/d7baf71c-6dc7-40b8-83dc-5314d8434e73) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-23-exercise-01-compaction) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-23-exercise-01-compaction) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-23-exercise-01-compaction) |
+| 24 | [Слои AGENTS.md в system prompt](https://courses.edutec.it.com/ai/section/cbcb28a0-79ab-4826-8360-b594c072e22a/exercise/1e5ff0f4-7d80-4ba9-9f47-186b22a4beb5) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-24-exercise-01-agents-md) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-24-exercise-01-agents-md) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-24-exercise-01-agents-md) |
+| 25 | [Файл памяти и инструмент remember](https://courses.edutec.it.com/ai/section/cbcb28a0-79ab-4826-8360-b594c072e22a/exercise/c3caf53a-b363-40dd-872e-fd5b9434114a) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-25-exercise-01-memory) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-25-exercise-01-memory) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-25-exercise-01-memory) |
+| 26 | [Рассуждения по запросу](https://courses.edutec.it.com/ai/section/cbcb28a0-79ab-4826-8360-b594c072e22a/exercise/5a3f15ae-a2da-4c84-a63d-1ddf8fa5673c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-26-exercise-01-reasoning) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-26-exercise-01-reasoning) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-26-exercise-01-reasoning) |
+
+## Раздел 8. Провайдеры и цена
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 27 | [Адаптер под Anthropic Messages API](https://courses.edutec.it.com/ai/section/04168284-091e-4e0a-a2f8-1a16da36d762/exercise/003fbc9d-11a8-4df3-834e-3f7d2f3cbcbe) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-27-exercise-01-adapters) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-27-exercise-01-adapters) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-27-exercise-01-adapters) |
+| 28 | [Учёт кеша в расходах агента](https://courses.edutec.it.com/ai/section/04168284-091e-4e0a-a2f8-1a16da36d762/exercise/cf14fb1b-28dd-4492-ad7b-7ef137fe903c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-28-exercise-01-prompt-caching) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-28-exercise-01-prompt-caching) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-28-exercise-01-prompt-caching) |
+
+## Раздел 9. Скиллы
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 29 | [Парсер и проверка SKILL.md](https://courses.edutec.it.com/ai/section/2b1b0743-5f34-445e-b12d-0f4280ca3cec/exercise/3da9fa28-7cc0-4f8e-855f-023937ffa19f) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-29-exercise-01-skill-format) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-29-exercise-01-skill-format) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-29-exercise-01-skill-format) |
+| 30 | [load_skill и progressive disclosure](https://courses.edutec.it.com/ai/section/2b1b0743-5f34-445e-b12d-0f4280ca3cec/exercise/c1995eac-b044-4751-ad5b-a1089aa4fd9c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-30-exercise-01-skill-loader) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-30-exercise-01-skill-loader) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-30-exercise-01-skill-loader) |
+| 31 | [Trigger-eval для описания скилла](https://courses.edutec.it.com/ai/section/2b1b0743-5f34-445e-b12d-0f4280ca3cec/exercise/e75e3725-841f-4f0f-b935-41081fb79afb) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-31-exercise-01-writing-skills) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-31-exercise-01-writing-skills) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-31-exercise-01-writing-skills) |
+
+## Раздел 10. Длинные задачи и субагенты
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 32 | [Инструмент todo_write](https://courses.edutec.it.com/ai/section/830ba63a-d8ff-408f-a305-246a05d2fb24/exercise/10747308-496e-45d3-a715-ba355b96aff5) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-32-exercise-01-todo) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-32-exercise-01-todo) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-32-exercise-01-todo) |
+| 33 | [Инструмент task с чистым контекстом](https://courses.edutec.it.com/ai/section/830ba63a-d8ff-408f-a305-246a05d2fb24/exercise/70899b22-9b2a-4938-b16a-1091e77a5728) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-33-exercise-01-subagent-tool) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-33-exercise-01-subagent-tool) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-33-exercise-01-subagent-tool) |
+| 34 | [Конвейер ролей с вердиктом ревьюера](https://courses.edutec.it.com/ai/section/830ba63a-d8ff-408f-a305-246a05d2fb24/exercise/f8cc2103-59d0-45cf-8553-5428ec4edf7c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-34-exercise-01-roles) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-34-exercise-01-roles) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-34-exercise-01-roles) |
+| 35 | [Общий бюджет и отмена всего дерева](https://courses.edutec.it.com/ai/section/830ba63a-d8ff-408f-a305-246a05d2fb24/exercise/ed899992-e3cc-4ddf-b8ff-8879524c00e8) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-35-exercise-01-parallel-subagents) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-35-exercise-01-parallel-subagents) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-35-exercise-01-parallel-subagents) |
+
+## Раздел 11. MCP: инструменты по общему протоколу
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 36 | [JSON-RPC между двумя процессами](https://courses.edutec.it.com/ai/section/0d85080c-e6fe-48d9-9662-1a91e6523972/exercise/b638a99a-c6e0-47f0-b81a-e354a5967d38) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-36-exercise-01-json-rpc-stdio) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-36-exercise-01-json-rpc-stdio) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-36-exercise-01-json-rpc-stdio) |
+| 37 | [Свой MCP-сервер с инструментами](https://courses.edutec.it.com/ai/section/0d85080c-e6fe-48d9-9662-1a91e6523972/exercise/aa94e2cc-f234-46a6-ac96-9e683e5f9021) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-37-exercise-01-mcp-server) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-37-exercise-01-mcp-server) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-37-exercise-01-mcp-server) |
+| 38 | [Инструменты MCP-серверов в Toolbox](https://courses.edutec.it.com/ai/section/0d85080c-e6fe-48d9-9662-1a91e6523972/exercise/295c941c-1d7a-42ef-91cd-752a906b8de2) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-38-exercise-01-mcp-client) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-38-exercise-01-mcp-client) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-38-exercise-01-mcp-client) |
+
+## Раздел 12. Harness: собираем свой Claude Code
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 39 | [createHarness — одна точка сборки](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/535b5f2e-4454-483a-aa61-9818c501043f) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-39-exercise-01-harness-map) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-39-exercise-01-harness-map) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-39-exercise-01-harness-map) |
+| 40 | [Пользователь, проект, локальные](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/c50d4a71-80d1-4349-b419-b061718f4119) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-40-exercise-01-settings) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-40-exercise-01-settings) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-40-exercise-01-settings) |
+| 41 | [Журнал сессии в jsonl](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/b757f290-cdce-4772-a562-1a19b18cfe6b) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-41-exercise-01-sessions) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-41-exercise-01-sessions) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-41-exercise-01-sessions) |
+| 42 | [PreToolUse и PostToolUse](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/d6c63930-4382-481a-acad-b35a2adec71b) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-42-exercise-01-hooks) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-42-exercise-01-hooks) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-42-exercise-01-hooks) |
+| 43 | [Трейс и воспроизведение без сети](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/0fa222c8-4047-4c02-bbcc-3ef63bf3f86c) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-43-exercise-01-trace-replay) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-43-exercise-01-trace-replay) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-43-exercise-01-trace-replay) |
+| 44 | [Снимки файлов и /rewind](https://courses.edutec.it.com/ai/section/c38121bf-8c95-4472-9825-71615e227d52/exercise/f38de5f7-1f98-475b-a744-f01ef2a447f8) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-44-exercise-01-checkpoints) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-44-exercise-01-checkpoints) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-44-exercise-01-checkpoints) |
+
+## Раздел 13. Безопасность
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 45 | [Слои защиты от prompt injection](https://courses.edutec.it.com/ai/section/1888cc7e-ba59-454c-ae69-ccb6638f98b2/exercise/6c0b85f5-b8f6-4249-b667-21a0e37c3828) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-45-exercise-01-prompt-injection) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-45-exercise-01-prompt-injection) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-45-exercise-01-prompt-injection) |
+| 46 | [Песочница для run_command](https://courses.edutec.it.com/ai/section/1888cc7e-ba59-454c-ae69-ccb6638f98b2/exercise/671298b5-6d14-4ca1-b765-7e3e11a0c73f) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-46-exercise-01-sandbox) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-46-exercise-01-sandbox) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-46-exercise-01-sandbox) |
+
+## Раздел 14. Качество: evals агента
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 47 | [Прогон агента на задачах с проверкой](https://courses.edutec.it.com/ai/section/58df144f-5de1-429b-9c0f-09c9f4f6051b/exercise/7d3e3c87-069d-48e9-b067-ef6756f9f5cc) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-47-exercise-01-agent-evals) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-47-exercise-01-agent-evals) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-47-exercise-01-agent-evals) |
+| 48 | [Судья с рубрикой и калибровкой](https://courses.edutec.it.com/ai/section/58df144f-5de1-429b-9c0f-09c9f4f6051b/exercise/b074d93b-9182-4484-b766-94b74de82251) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-48-exercise-01-llm-judge) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-48-exercise-01-llm-judge) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-48-exercise-01-llm-judge) |
+| 49 | [Диагностика провалов и сравнение версий](https://courses.edutec.it.com/ai/section/58df144f-5de1-429b-9c0f-09c9f4f6051b/exercise/3a658522-0ea1-41fb-b930-e377f426187a) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-49-exercise-01-trace-analysis) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-49-exercise-01-trace-analysis) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-49-exercise-01-trace-analysis) |
+
+## Раздел 15. Итоговый проект: свой harness с нуля
+
+| # | Упражнение | Старт | Решение |
+|---|---|---|---|
+| 50 | [Контракт и каркас агента](https://courses.edutec.it.com/ai/section/69a920b7-db78-43ac-9cb5-38c28ac4ae8f/exercise/8913cb3d-b381-4d3b-85c1-03c81da60e96) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-50-exercise-01-capstone-design) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-50-exercise-01-capstone-design) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-50-exercise-01-capstone-design) |
+| 51 | [Инструменты базы знаний, ссылки и эскалация](https://courses.edutec.it.com/ai/section/69a920b7-db78-43ac-9cb5-38c28ac4ae8f/exercise/5baa644a-4457-4328-b249-9e99ec8a4362) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-51-exercise-01-capstone-build) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-51-exercise-01-capstone-build) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-51-exercise-01-capstone-build) |
+| 52 | [Eval агента и одна итерация улучшения](https://courses.edutec.it.com/ai/section/69a920b7-db78-43ac-9cb5-38c28ac4ae8f/exercise/66eab1a9-68ea-4b2c-bd7a-3cbd2e73e0a1) | [StackBlitz](https://stackblitz.com/github/angularWorkshop/ai_lessons/tree/lesson-topic-52-exercise-01-capstone-eval) · [код](https://github.com/angularWorkshop/ai_lessons/tree/lesson-topic-52-exercise-01-capstone-eval) | [код](https://github.com/angularWorkshop/ai_lessons/tree/answer-topic-52-exercise-01-capstone-eval) |
