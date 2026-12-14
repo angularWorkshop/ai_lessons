@@ -1,4 +1,4 @@
-// Тема 15.3: eval агента поддержки — оценка ответа, прогон набора, сводка с ценой, сравнение прогонов.
+// T52: eval агента поддержки — оценка ответа, прогон набора, сводка с ценой, сравнение прогонов.
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { compareRuns, runEval, scoreCase, summarize, type CaseCheck, type EvalCase } from '../src/eval.ts';
