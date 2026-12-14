@@ -3,7 +3,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { ToolCallBuffer, type ToolCallDelta } from './tool-call-deltas.ts';
 
-// Сообщение истории. С темы 3.1 их четыре вида: у ответа модели может не быть текста,
+// Сообщение истории. С T08 их четыре вида: у ответа модели может не быть текста,
 // зато быть вызовы инструментов, а результат инструмента приходит с ролью tool.
 export type Message =
   | { role: 'system' | 'user'; content: string }
@@ -55,7 +55,7 @@ export interface ChatOptions {
   toolChoice?: 'auto' | 'none' | 'required';
   /** Формат ответа: обычный текст, любой JSON или JSON по схеме. Не задан — поле не отправляется. */
   responseFormat?: ResponseFormat;
-  /** Тема 7.5: рассуждения перед ответом. Не задано — поле не отправляется, модель отвечает как раньше. */
+  /** T26: рассуждения перед ответом. Не задано — поле не отправляется, модель отвечает как раньше. */
   reasoning?: ReasoningOptions;
 }
 
@@ -83,11 +83,11 @@ export type ResponseFormat =
 export interface Usage {
   input: number;
   output: number;
-  /** Тема 7.5: сколько из output ушло на рассуждения. Есть, только если модель рассуждала. */
+  /** T26: сколько из output ушло на рассуждения. Есть, только если модель рассуждала. */
   reasoning?: number;
 }
 
-// Ответ текстом. Столько возвращает chatStream без tools — как в теме 1.4.
+// Ответ текстом. Столько возвращает chatStream без tools — как в T04.
 export interface TextResult {
   text: string;
   finishReason: string;
@@ -96,7 +96,7 @@ export interface TextResult {
 }
 
 export interface ChatResult extends TextResult {
-  /** Тема 7.5: текст рассуждений, если модель их прислала. В историю он не попадает. */
+  /** T26: текст рассуждений, если модель их прислала. В историю он не попадает. */
   reasoning?: string;
   /** Что модель попросила вызвать. Пустой массив — инструменты не нужны, ответ в text. */
   toolCalls: ToolCall[];
@@ -147,7 +147,7 @@ interface ChatCompletionResponse {
 // Один кусочек стрима (chat.completion.chunk). Последний, с usage, может прийти с пустым choices.
 interface ChatCompletionChunk {
   choices: {
-    // С темы 6.1: вызовы инструментов тоже приходят по кусочкам.
+    // С T19: вызовы инструментов тоже приходят по кусочкам.
     delta: { content?: string | null; tool_calls?: ToolCallDelta[] };
     finish_reason: string | null;
   }[];
@@ -263,7 +263,7 @@ async function chatOnce(config: LlmConfig, messages: Message[], options: ChatOpt
     arguments: call.function.arguments,
   }));
 
-  // Тема 7.5: рассуждения — часть output, но знать их долю нужно отдельно. Нет рассуждений — нет и полей.
+  // T26: рассуждения — часть output, но знать их долю нужно отдельно. Нет рассуждений — нет и полей.
   const reasoningTokens = data.usage?.completion_tokens_details?.reasoning_tokens ?? 0;
   const reasoning = choice.message.reasoning;
 

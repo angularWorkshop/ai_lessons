@@ -90,7 +90,7 @@ export function toAnthropicMessages(history: Message[]): { system?: string; mess
   throw new Error('TODO: шаг 1');
 }
 
-// В нашей истории аргументы — строка, и модель иногда пишет её кривой (тема 3.3).
+// В нашей истории аргументы — строка, и модель иногда пишет её кривой (T10).
 // Anthropic ждёт объект. Вызов с кривыми аргументами всё равно не исполнился, а модель уже получила ошибку.
 function parseInput(args: string): Record<string, unknown> {
   try {
