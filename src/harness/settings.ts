@@ -32,14 +32,14 @@ export const SettingsSchema = z
   .object({
     /** Модель вместо LLM_MODEL из .env. */
     model: z.string().min(1).optional(),
-    /** Тема 12.5: цена модели, долларов за миллион токенов. Нужна трейсу. Не задана — цена qwen3.7-flash. */
+    /** T43: цена модели, долларов за миллион токенов. Нужна трейсу. Не задана — цена qwen3.7-flash. */
     price: z.object({ inputPerMillion: z.number().nonnegative(), outputPerMillion: z.number().nonnegative() }).strict().optional(),
     limits: z
       .object({
         maxSteps: z.number().int().positive().optional(),
         maxTokens: z.number().int().positive().optional(),
         compactThreshold: z.number().int().positive().optional(),
-        /** Тема 12.6: бюджет сессии в долларах. */
+        /** T44: бюджет сессии в долларах. */
         maxCostUsd: z.number().positive().optional(),
       })
       .strict()
@@ -56,7 +56,7 @@ export const SettingsSchema = z
     mcpServers: z.record(z.string(), McpServerSchema).optional(),
     /** Папки со скиллами: у пользователя — от домашней папки, у проекта — от его корня. */
     skills: z.array(z.string()).optional(),
-    /** Тема 12.4: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
+    /** T42: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
     hooks: z
       .object({ PreToolUse: z.array(HookSchema).optional(), PostToolUse: z.array(HookSchema).optional() })
       .strict()
@@ -125,7 +125,7 @@ export function mergeSettings(layers: Settings[]): Settings {
     }
     if (layer.mcpServers) merged.mcpServers = { ...merged.mcpServers, ...layer.mcpServers };
     if (layer.skills) merged.skills = union(merged.skills, layer.skills);
-    // Тема 12.4: хуки — как правила, складываются. Сначала хуки пользователя, потом проекта.
+    // T42: хуки — как правила, складываются. Сначала хуки пользователя, потом проекта.
     if (layer.hooks) {
       const before = merged.hooks ?? {};
       merged.hooks = clean({
@@ -173,7 +173,7 @@ export async function loadSettings({ home, root }: { home: string; root: string 
     const settings = parseSettings(text, file);
     // Пути скиллов — сразу абсолютные: после слияния уже не узнать, из какого они слоя.
     if (settings.skills) settings.skills = settings.skills.map((dir) => path.resolve(base, dir));
-    // Тема 12.4: и модули хуков — по той же причине.
+    // T42: и модули хуков — по той же причине.
     for (const list of Object.values(settings.hooks ?? {})) {
       list.forEach((hook) => (hook.module = path.resolve(base, hook.module)));
     }
@@ -258,7 +258,7 @@ export function headlessPolicy(policy: Policy): Policy {
   };
 }
 
-// Тема 12.4: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
+// T42: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
 // одна правка settings.json или хука — и все запреты сняты. Ни правило allow, ни режим auto этого не меняют.
 export function protectHarness(policy: Policy): Policy {
   return (request) => {
