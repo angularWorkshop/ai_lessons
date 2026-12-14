@@ -1,5 +1,5 @@
 // Агент со скиллами в терминале: npm run skill-agent "задача" [@файл]
-// Аргумент вида @examples/retry-after.diff заменяется содержимым файла.
+// Аргумент вида @examples/print-event.diff заменяется содержимым файла.
 import { readFile } from 'node:fs/promises';
 import { Agent } from '../agent.ts';
 import { loadConfig } from '../llm.ts';
@@ -8,7 +8,7 @@ import { llmProvider } from '../provider.ts';
 import { skillAgentSystem, skillAgentToolbox } from './agent-setup.ts';
 import { discoverSkills } from './loader.ts';
 
-const DEFAULT_TASK = ['Напиши сообщение коммита для этого diff:', '@examples/retry-after.diff'];
+const DEFAULT_TASK = ['Напиши сообщение коммита для этого diff:', '@examples/print-event.diff'];
 
 async function readTask(args: string[]): Promise<string> {
   const parts = await Promise.all(
