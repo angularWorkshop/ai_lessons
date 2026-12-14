@@ -1,9 +1,9 @@
 // Свой мини-Claude Code: npm run harness
 //   npm run harness                         разговор в терминале, проект — playground/
-//   npm run harness -- -p "задача" --json   одна задача без человека (тема 6.3)
-//   npm run harness -- --mode auto          режим прав из темы 5.4, сильнее настроек
-//   npm run harness -- --continue           продолжить последнюю сессию, --resume <id> — любую (тема 12.3)
-// Настройки — ~/.agent/settings.json → playground/.agent/settings.json → playground/.agent/settings.local.json (тема 12.2).
+//   npm run harness -- -p "задача" --json   одна задача без человека (T21)
+//   npm run harness -- --mode auto          режим прав из T18, сильнее настроек
+//   npm run harness -- --continue           продолжить последнюю сессию, --resume <id> — любую (T41)
+// Настройки — ~/.agent/settings.json → playground/.agent/settings.json → playground/.agent/settings.local.json (T40).
 // Всё, что написано в курсе, собирает createHarness. Этот файл только читает аргументы и настройки и выбирает интерфейс.
 import os from 'node:os';
 import path from 'node:path';
@@ -52,7 +52,7 @@ const harness = await createHarness({
   confirm: headless ? undefined : keyConfirm(process.stdin, process.stdout),
   // Скиллы курса из секции 9 — встроенные, как у Claude Code. Свои добавляются настройкой skills.
   skillDirs: [path.resolve('skills'), ...(options.skillDirs ?? [])],
-  // mcp.json проекта (тема 11.3) и mcpServers из настроек. При одинаковом имени побеждают настройки.
+  // mcp.json проекта (T38) и mcpServers из настроек. При одинаковом имени побеждают настройки.
   mcp: { mcpServers: { ...(await loadMcpConfig(root)).mcpServers, ...options.mcp?.mcpServers } },
   ...harnessPrinter(out),
 });
