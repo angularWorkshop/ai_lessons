@@ -49,7 +49,7 @@ export function nextHint(todos: readonly TodoItem[]): string {
   return 'Ни один пункт не в работе. Отметь следующий in_progress и начинай.';
 }
 
-/** Текущий план. Его читает программа: демо в конце, ревьюер в теме 10.3. */
+/** Текущий план. Его читает программа: демо в конце, ревьюер в T34. */
 export class TodoList {
   #items: TodoItem[] = [];
 
