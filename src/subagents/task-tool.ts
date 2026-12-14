@@ -24,7 +24,7 @@ export interface SubagentOptions {
   provider: Provider;
   /**
    * Инструменты ребёнка. task среди них не нужен: иначе ребёнок начнёт плодить своих детей.
-   * Функция — свой набор инструментов каждому ребёнку: так у каждого своя память о прочитанных файлах (тема 10.4).
+   * Функция — свой набор инструментов каждому ребёнку: так у каждого своя память о прочитанных файлах (T35).
    */
   toolbox: Toolbox | (() => Toolbox);
   system: string;
@@ -56,12 +56,12 @@ export function subagentResult(run: AgentRun): string {
   }
 }
 
-// Тема 10.4, шаг 1: функция — новый набор инструментов для каждого ребёнка.
+// T35, шаг 1: функция — новый набор инструментов для каждого ребёнка.
 export function resolveToolbox(toolbox: Toolbox | (() => Toolbox)): Toolbox {
   return typeof toolbox === 'function' ? toolbox() : toolbox;
 }
 
-// Тема 10.4, шаг 3: сигнал ребёнка — сигнал родителя плюс свой таймаут. Сработал любой — ребёнок останавливается.
+// T35, шаг 3: сигнал ребёнка — сигнал родителя плюс свой таймаут. Сработал любой — ребёнок останавливается.
 export function childSignal(parent?: AbortSignal, timeout?: AbortSignal): AbortSignal | undefined {
   if (parent && timeout) {
     return AbortSignal.any([parent, timeout]);
@@ -85,13 +85,13 @@ export function taskTool(options: SubagentOptions): Tool<TaskInput> {
         toolbox: resolveToolbox(toolbox),
         system,
         limits,
-        // Ctrl+C у родителя останавливает и ребёнка. С темы 10.4 — ещё и свой таймаут.
+        // Ctrl+C у родителя останавливает и ребёнка. С T35 — ещё и свой таймаут.
         signal: childSignal(ctx.signal, timeout),
         onEvent: onEvent && ((event) => onEvent(event, description)),
       });
       const run = await child.run(prompt);
       onRun?.(run, description);
-      // Тема 10.4, шаг 3. Остановил таймаут, а не родитель: родителю нужна понятная причина, чтобы решить, что делать дальше.
+      // T35, шаг 3. Остановил таймаут, а не родитель: родителю нужна понятная причина, чтобы решить, что делать дальше.
       if (run.stopReason === 'aborted' && timeout?.aborted && !ctx.signal?.aborted) {
         throw new Error(`субагент не уложился в ${timeoutMs} мс`);
       }

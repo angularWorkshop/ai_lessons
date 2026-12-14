@@ -15,13 +15,13 @@ export interface Tool<A = any> {
   description: string;
   /** Аргументы. Из схемы получается JSON Schema для модели, ею же проверяем то, что модель прислала. */
   schema: z.ZodType<A>;
-  /** Готовая JSON Schema аргументов для модели. Задана — уходит модели вместо перевода schema (тема 11.3: инструменты MCP). */
+  /** Готовая JSON Schema аргументов для модели. Задана — уходит модели вместо перевода schema (T38: инструменты MCP). */
   parameters?: Record<string, unknown>;
   /** Исполнение. Результат — строка: она уйдёт модели сообщением с ролью tool. */
   run(args: A, ctx: ToolContext): Promise<string>;
 }
 
-// zod → JSON Schema (тема 3.2).
+// zod → JSON Schema (T09).
 // io: 'input' — схема того, что присылает модель: поле с .default() для неё необязательно.
 // $schema модели не нужен: это лишние токены в каждом запросе.
 export function toParameters(name: string, schema: z.ZodType): Record<string, unknown> {

@@ -120,7 +120,7 @@ describe('Шаг 2 / Step 2. npm run: имя из списка, скрипт н�
   });
 });
 
-// Заглушка процесса, как в теме 5.3: тест сам решает, что напечатать.
+// Заглушка процесса, как в T17: тест сам решает, что напечатать.
 class FakeChild extends EventEmitter implements ChildLike {
   stdout = new PassThrough();
   stderr = new PassThrough();
