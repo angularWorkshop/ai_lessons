@@ -8,7 +8,7 @@ export class Conversation {
   #messages: Message[] = [];
   #usage: Usage = { input: 0, output: 0 };
 
-  // Тема 12.3: restored — история и расход из журнала сессии, чтобы продолжить разговор после перезапуска.
+  // T41: restored — история и расход из журнала сессии, чтобы продолжить разговор после перезапуска.
   constructor(options: Omit<AgentOptions, 'signal'>, restored: { messages?: readonly Message[]; usage?: Usage } = {}) {
     this.#options = options;
     this.#messages = [...(restored.messages ?? [])];

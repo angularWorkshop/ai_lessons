@@ -1,10 +1,10 @@
 // Свой мини-Claude Code: npm run harness
 //   npm run harness                         разговор в терминале, проект — playground/
-//   npm run harness -- -p "задача" --json   одна задача без человека (тема 6.3)
-//   npm run harness -- --mode auto          режим прав из темы 5.4, сильнее настроек
-//   npm run harness -- --continue           продолжить последнюю сессию, --resume <id> — любую (тема 12.3)
-// В REPL: /rewind — откатить правки последней задачи, /cost — деньги за сессию (тема 12.6).
-// Настройки — ~/.agent/settings.json → playground/.agent/settings.json → playground/.agent/settings.local.json (тема 12.2).
+//   npm run harness -- -p "задача" --json   одна задача без человека (T21)
+//   npm run harness -- --mode auto          режим прав из T18, сильнее настроек
+//   npm run harness -- --continue           продолжить последнюю сессию, --resume <id> — любую (T41)
+// В REPL: /rewind — откатить правки последней задачи, /cost — деньги за сессию (T44).
+// Настройки — ~/.agent/settings.json → playground/.agent/settings.json → playground/.agent/settings.local.json (T40).
 // Всё, что написано в курсе, собирает createHarness. Этот файл только читает аргументы и настройки и выбирает интерфейс.
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -54,10 +54,10 @@ const options = fromSettings({ settings, mode: args.mode, headless });
 const config = loadConfig();
 
 const session = await openSession({ root, resume: args.resume, continue: args.continue });
-// Тема 12.5: трейс сессии — рядом с журналом, под тем же id.
+// T43: трейс сессии — рядом с журналом, под тем же id.
 const price = settings.price ?? PRICE;
 const tracer = new Tracer(traceFile(root, session.id), { price });
-// Тема 12.6: снимки файлов и бюджет. После resume бюджет продолжает считать с того, что записано в трейсе.
+// T44: снимки файлов и бюджет. После resume бюджет продолжает считать с того, что записано в трейсе.
 const checkpoints = new CheckpointStore(root, session.id, startedTasks(session));
 const recovery = await recoverCrash(session, checkpoints);
 const previous = await readFile(tracer.file, 'utf8').then(parseTrace, () => []);
@@ -73,7 +73,7 @@ try {
     confirm: headless ? undefined : keyConfirm(process.stdin, process.stdout),
     // Скиллы курса из секции 9 — встроенные, как у Claude Code. Свои добавляются настройкой skills.
     skillDirs: [path.resolve('skills'), ...(options.skillDirs ?? [])],
-    // mcp.json проекта (тема 11.3) и mcpServers из настроек. При одинаковом имени побеждают настройки.
+    // mcp.json проекта (T38) и mcpServers из настроек. При одинаковом имени побеждают настройки.
     mcp: { mcpServers: { ...(await loadMcpConfig(root)).mcpServers, ...options.mcp?.mcpServers } },
     ...harnessPrinter(out),
     tracer,
@@ -81,7 +81,7 @@ try {
     budget,
   });
 } catch (error) {
-  // Тема 12.4: хук не загрузился — не работаем без него: он мог быть единственной защитой.
+  // T42: хук не загрузился — не работаем без него: он мог быть единственной защитой.
   if (!(error instanceof HookError)) throw error;
   console.error(`Хуки не подключились — ${error.message.replace(`${process.cwd()}${path.sep}`, '')}`);
   process.exit(USAGE_EXIT_CODE);
