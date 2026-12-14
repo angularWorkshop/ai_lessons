@@ -3,7 +3,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { ToolCallBuffer, type ToolCallDelta } from './tool-call-deltas.ts';
 
-// Сообщение истории. С темы 3.1 их четыре вида: у ответа модели может не быть текста,
+// Сообщение истории. С T08 их четыре вида: у ответа модели может не быть текста,
 // зато быть вызовы инструментов, а результат инструмента приходит с ролью tool.
 export type Message =
   | { role: 'system' | 'user'; content: string }
@@ -71,7 +71,7 @@ export interface Usage {
   output: number;
 }
 
-// Ответ текстом. Столько возвращает chatStream без tools — как в теме 1.4.
+// Ответ текстом. Столько возвращает chatStream без tools — как в T04.
 export interface TextResult {
   text: string;
   finishReason: string;
@@ -128,7 +128,7 @@ interface ChatCompletionResponse {
 // Один кусочек стрима (chat.completion.chunk). Последний, с usage, может прийти с пустым choices.
 interface ChatCompletionChunk {
   choices: {
-    // С темы 6.1: вызовы инструментов тоже приходят по кусочкам.
+    // С T19: вызовы инструментов тоже приходят по кусочкам.
     delta: { content?: string | null; tool_calls?: ToolCallDelta[] };
     finish_reason: string | null;
   }[];
