@@ -52,7 +52,7 @@ export const SettingsSchema = z
     mcpServers: z.record(z.string(), McpServerSchema).optional(),
     /** Папки со скиллами: у пользователя — от домашней папки, у проекта — от его корня. */
     skills: z.array(z.string()).optional(),
-    /** Тема 12.4: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
+    /** T42: хуки. Путь к модулю — как у скиллов: от домашней папки или от корня проекта. */
     hooks: z
       .object({ PreToolUse: z.array(HookSchema).optional(), PostToolUse: z.array(HookSchema).optional() })
       .strict()
@@ -243,7 +243,7 @@ export function headlessPolicy(policy: Policy): Policy {
   };
 }
 
-// Тема 12.4: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
+// T42: агент не правит то, что его держит. В .agent/ лежат настройки, хуки и журналы:
 // одна правка settings.json или хука — и все запреты сняты. Ни правило allow, ни режим auto этого не меняют.
 export function protectHarness(policy: Policy): Policy {
   throw new Error('TODO: шаг 4');

@@ -1,5 +1,5 @@
 // Запуск harness: аргументы командной строки, вывод в терминал и одна задача без человека.
-// Разбор -p и --json — parseCli из темы 6.3, коды выхода — exitCode оттуда же. Здесь только флаги harness.
+// Разбор -p и --json — parseCli из T21, коды выхода — exitCode оттуда же. Здесь только флаги harness.
 import type { AgentEvent } from '../agent.ts';
 import { MODES, type Mode } from '../code-tools/permissions.ts';
 import type { CompactEvent } from '../context/compaction.ts';
@@ -24,9 +24,9 @@ export interface HarnessArgs {
   cli: CliMode;
   cwd: string;
   mode?: Mode;
-  /** Тема 12.3: продолжить сессию с этим id. */
+  /** T41: продолжить сессию с этим id. */
   resume?: string;
-  /** Тема 12.3: продолжить последнюю сессию. */
+  /** T41: продолжить последнюю сессию. */
   continue?: boolean;
 }
 
