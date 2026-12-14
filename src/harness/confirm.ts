@@ -1,6 +1,6 @@
 // Вопрос человеку внутри REPL. TerminalConfirm из 5.4 держит свой readline на stdin всю сессию —
 // рядом с приглашением REPL он съел бы строки, которые человек пишет агенту. Здесь вопрос живёт, только пока ждёт ответ.
-// Во время задачи REPL держит терминал в сыром режиме (тема 6.2): ответ — одна клавиша, Enter не нужен.
+// Во время задачи REPL держит терминал в сыром режиме (T20): ответ — одна клавиша, Enter не нужен.
 import { describeCall, parseAnswer } from '../code-tools/confirm.ts';
 import type { Answer, Confirm } from '../code-tools/permissions.ts';
 

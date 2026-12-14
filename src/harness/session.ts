@@ -116,9 +116,9 @@ export interface RestoredSession {
   full: Message[];
   compact?: { summary: string; covered: number };
   usage: Usage;
-  /** Тема 12.6: сколько задач закончилось — записью task. */
+  /** T44: сколько задач закончилось — записью task. */
   tasks: number;
-  /** Тема 12.6: задача, которая началась, но не закончилась: процесс упал. Её текст. */
+  /** T44: задача, которая началась, но не закончилась: процесс упал. Её текст. */
   unfinished?: string;
 }
 
@@ -128,7 +128,7 @@ export function restoreSession(records: SessionRecord[]): RestoredSession {
   let compact: RestoredSession['compact'];
   const usage: Usage = { input: 0, output: 0 };
   let tasks = 0;
-  // Тема 12.6: первое сообщение после конца задачи — начало следующей. Не дошли до её записи task — она оборвалась.
+  // T44: первое сообщение после конца задачи — начало следующей. Не дошли до её записи task — она оборвалась.
   let open: string | undefined;
   for (const record of records) {
     switch (record.type) {
@@ -249,7 +249,7 @@ export class SessionRecorder {
 export class SessionConversation extends Conversation {
   readonly id: string;
   readonly recorder: SessionRecorder;
-  /** Тема 12.6: что сказать модели перед следующей задачей: откат, падение процесса. */
+  /** T44: что сказать модели перед следующей задачей: откат, падение процесса. */
   #notes: string[] = [];
 
   constructor(options: Omit<AgentOptions, 'signal'>, journal: SessionJournal, id: string, restored?: RestoredSession) {
@@ -271,7 +271,7 @@ export class SessionConversation extends Conversation {
     this.recorder = recorder;
   }
 
-  /** Тема 12.6: пометка для модели. Уйдёт в начале следующей задачи. */
+  /** T44: пометка для модели. Уйдёт в начале следующей задачи. */
   addNote(note: string): void {
     this.#notes.push(note);
   }
