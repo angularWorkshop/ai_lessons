@@ -1,4 +1,4 @@
-# Тема 2.2 — Structured output: JSON Schema и проверка через zod
+# T06 — Structured output: JSON Schema и проверка через zod
 
 Задание — в описании практики на платформе. Коротко:
 

@@ -180,7 +180,7 @@ async function chatOnce(config: LlmConfig, messages: Message[], options: ChatOpt
         messages,
         temperature: options.temperature ?? DEFAULT_TEMPERATURE,
         max_tokens: options.maxTokens ?? DEFAULT_MAX_TOKENS,
-        // Тема 2.2, шаг 1: отправь options.responseFormat как response_format.
+        // T06, шаг 1: отправь options.responseFormat как response_format.
       }),
       signal,
     });
@@ -308,7 +308,7 @@ async function openStream(config: LlmConfig, messages: Message[], options: ChatO
         messages,
         temperature: options.temperature ?? DEFAULT_TEMPERATURE,
         max_tokens: options.maxTokens ?? DEFAULT_MAX_TOKENS,
-        // Тема 2.2, шаг 1: отправь options.responseFormat как response_format.
+        // T06, шаг 1: отправь options.responseFormat как response_format.
         stream: true,
         // Без этого OpenAI не пришлёт usage в стриме. Наш шлюз добавляет его сам, но мы не полагаемся.
         stream_options: { include_usage: true },
