@@ -16,7 +16,7 @@ messages.push(first.message);
 
 for (const call of first.toolCalls) {
   console.log(`\nмодель просит: ${call.name}(${call.arguments})`);
-  // Пока без страховки: неизвестное имя, кривой JSON или неверные аргументы уронят программу. Это тема 3.3.
+  // Пока без страховки: неизвестное имя, кривой JSON или неверные аргументы уронят программу. Это T10.
   const tool = toolbox.get(call.name);
   if (!tool) {
     throw new Error(`Модель вызвала неизвестный инструмент: ${call.name}`);
