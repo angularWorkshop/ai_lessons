@@ -1,7 +1,7 @@
 // Свой мини-Claude Code: npm run harness
 //   npm run harness                         разговор в терминале, проект — playground/
-//   npm run harness -- -p "задача" --json   одна задача без человека (тема 6.3)
-//   npm run harness -- --mode auto          режим прав из темы 5.4
+//   npm run harness -- -p "задача" --json   одна задача без человека (T21)
+//   npm run harness -- --mode auto          режим прав из T18
 // Всё, что написано в курсе, собирает createHarness. Этот файл только читает аргументы и выбирает интерфейс.
 import path from 'node:path';
 import { Conversation } from '../conversation.ts';

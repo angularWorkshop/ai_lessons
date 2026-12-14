@@ -8,7 +8,7 @@ import { llmProvider, type Provider } from '../src/provider.ts';
 import { Toolbox } from '../src/tools.ts';
 
 // Провайдер-заглушка: отвечает заготовленными ответами по очереди и запоминает, что у него спросили.
-// Сеть не нужна. В теме 4.3 такая заглушка станет частью проекта.
+// Сеть не нужна. В T13 такая заглушка станет частью проекта.
 function fakeProvider(...replies: ChatResult[]) {
   const requests: { messages: Message[]; options: ChatOptions }[] = [];
   const provider: Provider = {
